@@ -1,0 +1,74 @@
+/* Gloamwick shell: full-screen canvas, floating toolbar, story panels. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #0b1026;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+#toolbar {
+  position: fixed; right: 16px; bottom: 44px; display: flex; gap: 8px; z-index: 5;
+}
+#toolbar button {
+  width: 44px; height: 44px; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid rgba(150, 168, 230, 0.45);
+  background: rgba(13, 18, 43, 0.85); color: #eef1ff; font-size: 19px;
+  transition: background 0.15s, transform 0.15s;
+}
+#toolbar button:hover { background: rgba(38, 50, 104, 0.92); transform: translateY(-1px); }
+#overlay {
+  position: fixed; inset: 0; z-index: 6; display: flex;
+  align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(7, 10, 28, 0.25), rgba(5, 7, 20, 0.72));
+}
+#overlay[hidden] { display: none; }
+#panel {
+  width: min(620px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px); overflow: auto;
+  background: linear-gradient(165deg, rgba(24, 32, 72, 0.97), rgba(13, 18, 43, 0.97));
+  border: 1.5px solid rgba(255, 201, 77, 0.45);
+  border-radius: 22px; padding: 34px 42px 30px; text-align: center;
+  color: #eef1ff; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+#panel .kicker {
+  letter-spacing: 0.34em; font-size: 12px; font-weight: 800;
+  color: #ffc94d; text-transform: uppercase; margin: 0 0 8px;
+}
+#panel h1 {
+  margin: 0 0 10px; font-size: 54px; letter-spacing: 0.06em; line-height: 1;
+  color: #f4e3bb; text-shadow: 0 3px 24px rgba(255, 170, 60, 0.35);
+}
+#panel h2 { margin: 0 0 10px; font-size: 34px; color: #f4e3bb; }
+#panel p { margin: 0 auto 14px; max-width: 48ch; line-height: 1.55; color: #c6d0f5; font-size: 16px; }
+#panel .rules {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px;
+  text-align: left; margin: 18px auto 6px; max-width: 500px;
+  font-size: 14.5px; color: #c6d0f5; line-height: 1.45;
+}
+#panel .rules b { color: #ffc94d; }
+#panel table { margin: 14px auto; border-collapse: collapse; font-size: 16px; }
+#panel td { padding: 5px 18px; text-align: left; color: #c6d0f5; }
+#panel td:last-child { text-align: right; font-weight: 800; color: #eef1ff; }
+#panel .big-score { font-size: 40px; font-weight: 900; color: #ffc94d; margin: 6px 0 2px; }
+#panel .buttons { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+#panel button {
+  cursor: pointer; border: 0; border-radius: 999px; padding: 14px 30px;
+  font: inherit; font-size: 17px; font-weight: 800; letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #ffd873, #f0a832); color: #3a2405;
+  box-shadow: 0 8px 24px rgba(240, 168, 50, 0.35);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+#panel button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(240, 168, 50, 0.45); }
+#panel button.secondary {
+  background: rgba(38, 50, 104, 0.9); color: #eef1ff;
+  border: 1.5px solid rgba(150, 168, 230, 0.5); box-shadow: none;
+}
+#panel .hint { font-size: 13px; color: #8d9cd6; margin-top: 16px; }
+@media (max-width: 640px) {
+  #panel { padding: 24px 20px; }
+  #panel h1 { font-size: 38px; }
+  #panel .rules { grid-template-columns: 1fr; }
+}

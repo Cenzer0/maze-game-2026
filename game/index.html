@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gloamwick — a lantern maze</title>
+<meta name="description" content="Gloamwick: carry a lantern through five moonlit mazes. Chart the map as you go, find the brass key, dodge the wardens, and reach the exit beacon before the clock runs long.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1026'/%3E%3Crect x='22' y='16' width='20' height='32' rx='5' fill='%233a2c14'/%3E%3Crect x='26' y='21' width='12' height='22' rx='3' fill='%23ffc94d'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff6da'/%3E%3Cpath d='M26 16a6 6 0 0 1 12 0' fill='none' stroke='%23ffc94d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Gloamwick maze game. Move with WASD or arrow keys, sprint with Shift, or click a corridor to walk there."></canvas>
+<div id="toolbar" aria-label="Game controls">
+  <button id="btn-pause" type="button" title="Pause (P)">&#10073;&#10073;</button>
+  <button id="btn-sound" type="button" title="Sound on/off (M)">&#128266;</button>
+  <button id="btn-restart" type="button" title="Restart level (R)">&#8635;</button>
+</div>
+<div id="overlay" hidden>
+  <div id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title"></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
